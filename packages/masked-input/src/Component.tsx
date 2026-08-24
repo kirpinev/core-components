@@ -71,7 +71,7 @@ export const MaskedInput = React.forwardRef<HTMLInputElement, MaskedInputProps>(
         const [inputNodeRef, inputNode] = useRefAsState<HTMLInputElement>(null);
         const textMask = useRef<TextMaskInputElement | null>(null);
 
-        const [inputValue, setInputValue] = useState(value || defaultValue || '');
+        const [inputValue, setInputValue] = useState(value ?? defaultValue ?? '');
         // Не показываем сырое значение до применения маски
         const [textHidden, setTextHidden] = useState(true);
 
@@ -129,7 +129,7 @@ export const MaskedInput = React.forwardRef<HTMLInputElement, MaskedInputProps>(
         }, [onBeforeDisplay, mask, keepCharPositions, inputNode]);
 
         useEffect(() => {
-            update(value || defaultValue);
+            update(value ?? defaultValue);
         }, [value, update, defaultValue]);
 
         useEffect(() => {

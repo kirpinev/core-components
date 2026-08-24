@@ -75,6 +75,18 @@ describe('MaskedInput', () => {
         expect(input).toHaveValue('1234 1234 1234 1234');
     });
 
+    it('should keep an empty controlled value when defaultValue is set', () => {
+        const dataTestId = 'test-id';
+        const mask = [/\d/, /\d/, /\d/, /\d/];
+        const { getByTestId, rerender } = render(
+            <MaskedInput value='1234' defaultValue='5678' mask={mask} dataTestId={dataTestId} />,
+        );
+
+        rerender(<MaskedInput value='' defaultValue='5678' mask={mask} dataTestId={dataTestId} />);
+
+        expect(getByTestId(dataTestId)).toHaveValue('');
+    });
+
     it('should call `onChange` prop and pass masked value', async () => {
         const cb = jest.fn();
         const dataTestId = 'test-id';
